@@ -50,3 +50,11 @@ CREATE TABLE delivery_logs (
                                CONSTRAINT fk_logs_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
                                CONSTRAINT fk_logs_user FOREIGN KEY (user_id) REFERENCES users(id)
 ) ENGINE=InnoDB;
+
+CREATE TABLE login_attempts (
+                                id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                                email VARCHAR(160) NOT NULL,
+                                ip_address VARCHAR(45) NOT NULL,
+                                attempted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                KEY idx_login_attempts (email, ip_address, attempted_at)
+) ENGINE=InnoDB;
