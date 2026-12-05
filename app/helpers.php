@@ -70,3 +70,26 @@ function mask_cpf(?string $cpf): string
 
     return '***.' . substr($cpf, 3, 3) . '.' . substr($cpf, 6, 3) . '-**';
 }
+
+function table_label(?string $color): string
+{
+    return match ($color) {
+        'blue' => 'Mesa Azul',
+        'orange' => 'Mesa Laranja',
+        default => 'Sem mesa',
+    };
+}
+
+function is_current_path(string $path): bool
+{
+    $current = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/';
+
+    return $current === $path;
+}
+
+function url_with_query(string $path, array $params): string
+{
+    $params = array_filter($params, fn ($value) => $value !== null && $value !== '' && $value !== 1);
+
+    return $params === [] ? $path : $path . '?' . http_build_query($params);
+}
