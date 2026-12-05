@@ -31,12 +31,10 @@ $paginationParams = $queryParams;
             <option value="undone" <?= $filters['action'] === 'undone' ? 'selected' : '' ?>>Entregas desfeitas</option>
         </select>
 
-        <input type="search" name="class_search" value="<?= e($filters['class_search']) ?>" placeholder="Turma: código ou nome (ex.: 2026.7.70)" class="filters__full">
-
         <select name="class" aria-label="Turma">
             <option value="">Todas as turmas</option>
             <?php foreach ($options['classes'] as $class): ?>
-                <option value="<?= (int) $class['id'] ?>" <?= $filters['class'] === (int) $class['id'] ? 'selected' : '' ?>><?= e($class['code']) ?> · <?= e($class['name']) ?></option>
+                <option value="<?= (int) $class['id'] ?>" <?= $filters['class'] === (int) $class['id'] ? 'selected' : '' ?>><?= e($class['code']) ?></option>
             <?php endforeach; ?>
         </select>
 

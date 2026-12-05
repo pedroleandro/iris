@@ -14,7 +14,7 @@ $paginationParams = $queryParams;
 <?php require dirname(__DIR__) . '/partials/report-tabs.php'; ?>
 
     <form method="get" action="/reports/students" class="filters filters--report">
-        <input type="search" name="q" value="<?= e($filters['q']) ?>" placeholder="Nome ou matrícula" class="filters__full">
+        <input type="search" name="q" value="<?= e($filters['q']) ?>" placeholder="Nome ou matrícula do aluno" class="filters__full">
 
         <select name="status" aria-label="Situação">
             <option value="">Todas as situações</option>
@@ -29,21 +29,28 @@ $paginationParams = $queryParams;
             <option value="none" <?= $filters['table'] === 'none' ? 'selected' : '' ?>>Sem mesa</option>
         </select>
 
-        <select name="course" aria-label="Curso">
-            <option value="">Todos os cursos</option>
-            <?php foreach ($options['courses'] as $course): ?>
-                <option value="<?= e($course) ?>" <?= $filters['course'] === $course ? 'selected' : '' ?>><?= e($course) ?></option>
-            <?php endforeach; ?>
-        </select>
-
-        <input type="search" name="class_search" value="<?= e($filters['class_search']) ?>" placeholder="Turma: código ou nome (ex.: 2026.7.70)" class="filters__full">
-
         <select name="class" aria-label="Turma">
             <option value="">Todas as turmas</option>
             <?php foreach ($options['classes'] as $class): ?>
-                <option value="<?= (int) $class['id'] ?>" <?= $filters['class'] === (int) $class['id'] ? 'selected' : '' ?>><?= e($class['code']) ?> · <?= e($class['name']) ?></option>
+                <option value="<?= (int) $class['id'] ?>" <?= $filters['class'] === (int) $class['id'] ? 'selected' : '' ?>><?= e($class['code']) ?></option>
             <?php endforeach; ?>
         </select>
+
+        <select name="teacher" aria-label="Professor">
+            <option value="">Todos os professores</option>
+            <?php foreach ($options['teachers'] as $teacher): ?>
+                <option value="<?= e($teacher) ?>" <?= $filters['teacher'] === $teacher ? 'selected' : '' ?>><?= e($teacher) ?></option>
+            <?php endforeach; ?>
+        </select>
+
+        <?php if (count($options['courses']) > 1): ?>
+            <select name="course" aria-label="Curso" class="filters__full">
+                <option value="">Todos os cursos</option>
+                <?php foreach ($options['courses'] as $course): ?>
+                    <option value="<?= e($course) ?>" <?= $filters['course'] === $course ? 'selected' : '' ?>><?= e($course) ?></option>
+                <?php endforeach; ?>
+            </select>
+        <?php endif; ?>
 
         <select name="user" aria-label="Entregue por" class="filters__full">
             <option value="">Entregue por qualquer pessoa</option>
