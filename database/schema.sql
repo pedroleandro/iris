@@ -2,6 +2,7 @@ CREATE TABLE users (
                        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
                        name VARCHAR(120) NOT NULL,
                        email VARCHAR(160) NOT NULL UNIQUE,
+                       cpf CHAR(11) NULL UNIQUE,
                        password_hash VARCHAR(255) NOT NULL,
                        role ENUM('admin','operator') NOT NULL DEFAULT 'operator',
                        is_active TINYINT(1) NOT NULL DEFAULT 1,
@@ -53,8 +54,8 @@ CREATE TABLE delivery_logs (
 
 CREATE TABLE login_attempts (
                                 id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                                email VARCHAR(160) NOT NULL,
+                                login VARCHAR(160) NOT NULL,
                                 ip_address VARCHAR(45) NOT NULL,
                                 attempted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                                KEY idx_login_attempts (email, ip_address, attempted_at)
+                                KEY idx_login_attempts (login, ip_address, attempted_at)
 ) ENGINE=InnoDB;

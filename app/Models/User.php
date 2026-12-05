@@ -9,13 +9,19 @@ use App\Core\AbstractModel;
 final class User extends AbstractModel
 {
     protected string $table = 'users';
-    protected array $fillable = ['name', 'email', 'password_hash', 'role', 'is_active'];
+    protected array $fillable = ['name', 'email', 'cpf', 'password_hash', 'role', 'is_active'];
 
-    public function findActiveByEmail(string $email): ?array
+    public function findActiveByLogin(string $login): ?array
     {
+        if ($login === '') {
+            return null;
+        }
+
+        $column = str_contains($login, '@') ? 'email' : 'cpf';
+
         $row = $this->query(
-            'SELECT * FROM users WHERE email = :email AND is_active = 1 LIMIT 1',
-            ['email' => mb_strtolower(trim($email))]
+            "SELECT * FROM users WHERE {$column} = :login AND is_active = 1 LIMIT 1",
+            ['login' => $login]
         )->fetch();
 
         return $row ?: null;
