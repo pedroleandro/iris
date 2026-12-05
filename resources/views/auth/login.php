@@ -1,3 +1,9 @@
+<div class="brand">
+    <img src="/assets/img/logo.png" alt="Senac" class="brand__logo">
+    <span class="brand__divider" aria-hidden="true"></span>
+    <img src="/assets/img/iris.png" alt="Íris" class="brand__logo">
+</div>
+
 <section class="auth">
     <h1 class="auth__title">Acesso da equipe</h1>
     <p class="auth__subtitle">Entre para localizar e entregar os certificados.</p>
