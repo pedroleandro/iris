@@ -1,3 +1,4 @@
+<?php $authUser = \App\Core\Auth::user(); ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -15,6 +16,14 @@
         <strong>Entrega de Certificados</strong>
         <span>Senac Caxias</span>
     </div>
+
+    <?php if ($authUser): ?>
+        <form method="post" action="/logout" class="topbar__logout">
+            <?= csrf_field() ?>
+            <span class="topbar__user"><?= e(explode(' ', $authUser['name'])[0]) ?></span>
+            <button type="submit" class="btn btn--ghost">Sair</button>
+        </form>
+    <?php endif; ?>
 </header>
 
 <main class="container">
