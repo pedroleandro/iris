@@ -29,6 +29,7 @@
         <a href="/" class="nav__link <?= is_current_path('/') ? 'is-active' : '' ?>">Busca</a>
         <?php if (($authUser['role'] ?? '') === 'admin'): ?>
             <a href="/classes" class="nav__link <?= is_current_path('/classes') ? 'is-active' : '' ?>">Turmas</a>
+            <a href="/imports" class="nav__link <?= str_starts_with(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/imports') ? 'is-active' : '' ?>">Importar</a>
         <?php endif; ?>
     </nav>
 <?php endif; ?>
