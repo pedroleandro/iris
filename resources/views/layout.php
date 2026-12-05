@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#004a8d">
+    <meta name="csrf-token" content="<?= e(\App\Core\Csrf::token()) ?>">
     <title><?= e($title ?? 'Íris') ?></title>
     <link rel="icon" type="image/png" href="/assets/img/iris-icon.png">
     <link rel="stylesheet" href="/assets/css/app.css">
@@ -27,6 +28,7 @@
 
     <nav class="nav">
         <a href="/" class="nav__link <?= is_current_path('/') ? 'is-active' : '' ?>">Busca</a>
+        <a href="/pending" class="nav__link <?= is_current_path('/pending') ? 'is-active' : '' ?>">Pendentes</a>
         <?php if (($authUser['role'] ?? '') === 'admin'): ?>
             <a href="/classes" class="nav__link <?= is_current_path('/classes') ? 'is-active' : '' ?>">Turmas</a>
             <a href="/imports" class="nav__link <?= str_starts_with(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/imports') ? 'is-active' : '' ?>">Importar</a>
