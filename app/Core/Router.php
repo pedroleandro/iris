@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Middleware\AdminMiddleware;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\GuestMiddleware;
 
@@ -12,6 +13,7 @@ final class Router
     private const MIDDLEWARE = [
         'auth' => AuthMiddleware::class,
         'guest' => GuestMiddleware::class,
+        'admin' => AdminMiddleware::class,
     ];
 
     private array $routes = [];
