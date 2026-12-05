@@ -39,6 +39,7 @@ final class ClassImporter
                 $affected = $students->upsert([
                     'class_id' => $classId,
                     'enrollment' => $student['enrollment'],
+                    'position' => $student['position'],
                     'name' => $student['name'],
                     'search_name' => normalize_search($student['name']),
                     'cpf' => $student['cpf'],

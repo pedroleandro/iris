@@ -37,31 +37,25 @@ final class ClassListPdfParser
         $total = count($lines);
 
         for ($i = 0; $i < $total; $i++) {
-            $pattern = '/^\s*\d{1,3}\s+(\d{4}\.\d+\.\d+)\s+(.+?)\s+(' . self::STATUSES . ')\b/u';
+            $pattern = '/^\s*(\d{1,3})\s+(\d{4}\.\d+\.\d+)\s+(.+?)\s+(' . self::STATUSES . ')\b/u';
 
             if (!preg_match($pattern, $lines[$i], $row)) {
                 continue;
             }
 
-            [$name, $cpf] = $this->splitCpf($row[2]);
+            [$name, $cpf] = $this->splitCpf($row[3]);
 
             while ($i + 1 < $total && $this->isNameContinuation($lines[$i + 1])) {
                 $name .= ' ' . trim($lines[++$i]);
             }
 
             $student = [
-                'enrollment' => $row[1],
+                'position' => (int) $row[1],
+                'enrollment' => $row[2],
                 'name' => $this->cleanName($name),
                 'cpf' => $cpf,
-                'status' => $row[3],
+                'status' => $row[4],
             ];
-
-            if ($student['status'] !== self::APPROVED) {
-                $skipped[$student['enrollment']] = $student;
-                continue;
-            }
-
-            $students[$student['enrollment']] = $student;
         }
 
         if ($students === [] && $skipped === []) {

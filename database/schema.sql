@@ -26,6 +26,7 @@ CREATE TABLE students (
                           id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
                           class_id INT UNSIGNED NOT NULL,
                           enrollment VARCHAR(30) NOT NULL,
+                          position SMALLINT UNSIGNED NULL,
                           name VARCHAR(160) NOT NULL,
                           search_name VARCHAR(160) NOT NULL,
                           cpf CHAR(11) NULL,
