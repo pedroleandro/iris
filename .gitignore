@@ -25,3 +25,5 @@ desktop.ini
 
 .phpunit.result.cache
 /coverage/
+
+/deploy.sh
