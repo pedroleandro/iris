@@ -1,4 +1,7 @@
-<?php $authUser = \App\Core\Auth::user(); ?>
+<?php
+$authUser = \App\Core\Auth::user();
+$isAdmin = ($authUser['role'] ?? null) === 'admin';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -13,6 +16,10 @@
 <body>
 <?php if ($authUser): ?>
     <header class="topbar">
+        <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu" data-menu-open>
+            <span></span><span></span><span></span>
+        </button>
+
         <a href="/" class="topbar__brand" aria-label="Início">
             <img src="/assets/img/logo.png" alt="Senac" class="topbar__logo">
             <span class="topbar__divider" aria-hidden="true"></span>
@@ -26,14 +33,33 @@
         </form>
     </header>
 
-    <nav class="nav">
+    <nav class="nav" id="menu" aria-label="Menu principal" data-menu>
+        <div class="nav__header">
+            <div>
+                <strong><?= e($authUser['name']) ?></strong>
+                <span><?= $isAdmin ? 'Administrador' : 'Equipe' ?></span>
+            </div>
+            <button type="button" class="nav__close" aria-label="Fechar menu" data-menu-close>✕</button>
+        </div>
+
+        <span class="nav__section">Entrega</span>
         <a href="/" class="nav__link <?= is_current_path('/') ? 'is-active' : '' ?>">Busca</a>
         <a href="/pending" class="nav__link <?= is_current_path('/pending') ? 'is-active' : '' ?>">Pendentes</a>
-        <?php if (($authUser['role'] ?? '') === 'admin'): ?>
-            <a href="/classes" class="nav__link <?= is_current_path('/classes') ? 'is-active' : '' ?>">Turmas</a>
-            <a href="/imports" class="nav__link <?= str_starts_with(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/imports') ? 'is-active' : '' ?>">Importar</a>
+
+        <?php if ($isAdmin): ?>
+            <span class="nav__section">Administração</span>
+            <a href="/classes" class="nav__link <?= is_current_section('/classes') ? 'is-active' : '' ?>">Turmas</a>
+            <a href="/imports" class="nav__link <?= is_current_section('/imports') ? 'is-active' : '' ?>">Importar</a>
+            <a href="/reports" class="nav__link <?= is_current_section('/reports') ? 'is-active' : '' ?>">Relatórios</a>
         <?php endif; ?>
+
+        <form method="post" action="/logout" class="nav__logout">
+            <?= csrf_field() ?>
+            <button type="submit" class="btn btn--ghost btn--block">Sair</button>
+        </form>
     </nav>
+
+    <div class="nav-overlay" data-menu-overlay></div>
 <?php endif; ?>
 
 <main class="container">
@@ -46,5 +72,9 @@
         Pedro Leandro
     </a>
 </footer>
+
+<?php if ($authUser): ?>
+    <script src="/assets/js/menu.js" defer></script>
+<?php endif; ?>
 </body>
 </html>
