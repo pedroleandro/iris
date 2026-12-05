@@ -25,12 +25,13 @@ final class StudentPresenter
             'cpf' => mask_cpf($student['cpf']),
             'class_code' => $student['class_code'],
             'class_name' => $student['class_name'],
+            'teacher' => $student['teacher'] ?? null,
             'table_color' => $student['table_color'],
             'table_label' => table_label($student['table_color']),
             'delivered' => $isDelivered,
             'delivered_by' => $student['delivered_by_name'],
             'delivered_at' => $deliveredAt === null ? null : date(
-                date('Y-m-d', $deliveredAt) === date('Y-m-d') ? 'H:i' : 'd/m H:i',
+                date('Y-m-d', $deliveredAt) === date('Y-m-d') ? 'H:i:s' : 'd/m/Y H:i:s',
                 $deliveredAt
             ),
             'can_undo' => $canUndo,

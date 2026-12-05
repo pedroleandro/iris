@@ -156,8 +156,12 @@
             const item = element('li', `recent__item recent__item--${student.table_color ?? 'none'}`);
             const info = element('div', 'recent__info');
 
-            info.append(element('strong', null, student.name));
-            info.append(element('span', 'list-info', `${student.class_code} · ${student.delivered_at}`));
+            const teacher = student.teacher ? ` · Prof. ${student.teacher}` : '';
+            const by = student.delivered_by ? ` por ${student.delivered_by}` : '';
+
+            info.append(element('strong', 'recent__name', student.name));
+            info.append(element('span', 'list-info', `${student.class_name} · Turma ${student.class_code}${teacher}`));
+            info.append(element('span', 'recent__delivered', `✓ Entregue${by} às ${student.delivered_at}`));
             item.append(info);
 
             if (student.can_undo) {
@@ -204,7 +208,8 @@
             body.append(element('p', 'result__pile', `Pilha da turma ${student.class_code}: nº ${student.position} de ${student.class_size}`));
         }
 
-        body.append(element('p', 'result__meta', `Turma ${student.class_code} · ${student.class_name}`));
+        const teacher = student.teacher ? ` · Prof. ${student.teacher}` : '';
+        body.append(element('p', 'result__meta', `${student.class_name} · Turma ${student.class_code}${teacher}`));
 
         const ids = [`Matrícula ${student.enrollment}`];
 

@@ -208,7 +208,7 @@ final class Student extends AbstractModel
     private function cardQuery(string $where, string $orderBy = 's.name', int $limit = 1, int $offset = 0): string
     {
         return "SELECT s.id, s.name, s.enrollment, s.position, s.cpf, s.delivered_at, s.delivered_by,
-                       c.code AS class_code, c.name AS class_name, c.table_color,
+                       c.code AS class_code, c.name AS class_name, c.teacher, c.table_color,
                        u.name AS delivered_by_name,
                        (SELECT COUNT(*) FROM students x WHERE x.class_id = s.class_id) AS class_size
                 FROM students s
