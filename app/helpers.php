@@ -93,3 +93,10 @@ function url_with_query(string $path, array $params): string
 
     return $params === [] ? $path : $path . '?' . http_build_query($params);
 }
+
+function normalize_search(string $value): string
+{
+    $value = transliterator_transliterate('Any-Latin; Latin-ASCII; Upper()', $value) ?: mb_strtoupper($value);
+
+    return trim((string) preg_replace('/\s+/', ' ', $value));
+}
