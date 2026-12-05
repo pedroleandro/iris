@@ -89,7 +89,11 @@ function is_current_path(string $path): bool
 
 function url_with_query(string $path, array $params): string
 {
-    $params = array_filter($params, fn ($value) => $value !== null && $value !== '' && $value !== 1);
+    $params = array_filter(
+        $params,
+        fn ($value, $key) => $value !== null && $value !== '' && !($key === 'page' && (int) $value === 1),
+        ARRAY_FILTER_USE_BOTH
+    );
 
     return $params === [] ? $path : $path . '?' . http_build_query($params);
 }
@@ -99,4 +103,14 @@ function normalize_search(string $value): string
     $value = transliterator_transliterate('Any-Latin; Latin-ASCII; Upper()', $value) ?: mb_strtoupper($value);
 
     return trim((string) preg_replace('/\s+/', ' ', $value));
+}
+
+function json_response(array $data, int $status = 200): never
+{
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    exit;
 }

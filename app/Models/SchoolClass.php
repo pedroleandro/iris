@@ -66,4 +66,9 @@ final class SchoolClass extends AbstractModel
             ['color' => $color, 'id' => $id]
         );
     }
+
+    public function options(): array
+    {
+        return $this->query('SELECT id, code FROM classes ORDER BY code')->fetchAll();
+    }
 }
