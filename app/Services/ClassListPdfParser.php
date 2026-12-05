@@ -56,6 +56,13 @@ final class ClassListPdfParser
                 'cpf' => $cpf,
                 'status' => $row[4],
             ];
+
+            if ($student['status'] !== self::APPROVED) {
+                $skipped[$student['enrollment']] = $student;
+                continue;
+            }
+
+            $students[$student['enrollment']] = $student;
         }
 
         if ($students === [] && $skipped === []) {
