@@ -8,6 +8,7 @@ use App\Controllers\HomeController;
 use App\Controllers\ImportController;
 use App\Controllers\PendingController;
 use App\Controllers\SearchController;
+use App\Controllers\ReportController;
 
 $router->get('/login', [AuthController::class, 'showLogin'], ['guest']);
 $router->post('/login', [AuthController::class, 'login'], ['guest']);
@@ -30,5 +31,11 @@ $router->post('/imports', [ImportController::class, 'upload'], ['auth', 'admin']
 $router->get('/imports/preview', [ImportController::class, 'preview'], ['auth', 'admin']);
 $router->post('/imports/confirm', [ImportController::class, 'confirm'], ['auth', 'admin']);
 $router->post('/imports/cancel', [ImportController::class, 'cancel'], ['auth', 'admin']);
+
+$router->get('/reports', [ReportController::class, 'summary'], ['auth', 'admin']);
+$router->get('/reports/students', [ReportController::class, 'students'], ['auth', 'admin']);
+$router->get('/reports/students.csv', [ReportController::class, 'studentsCsv'], ['auth', 'admin']);
+$router->get('/reports/history', [ReportController::class, 'history'], ['auth', 'admin']);
+$router->get('/reports/history.csv', [ReportController::class, 'historyCsv'], ['auth', 'admin']);
 
 $router->get('/health', [HealthController::class, 'index']);

@@ -114,3 +114,22 @@ function json_response(array $data, int $status = 200): never
     echo json_encode($data, JSON_UNESCAPED_UNICODE);
     exit;
 }
+
+function format_datetime(?string $value): string
+{
+    return $value === null ? '' : date('d/m/Y H:i:s', strtotime($value));
+}
+
+function csv_safe(mixed $value): string
+{
+    $value = (string) ($value ?? '');
+
+    return preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
+}
+
+function is_current_section(string $prefix): bool
+{
+    $current = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+
+    return $current === $prefix || str_starts_with($current, $prefix . '/');
+}
