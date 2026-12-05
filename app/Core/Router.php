@@ -30,6 +30,8 @@ final class Router
 
     public function dispatch(string $method, string $uri): void
     {
+        $method = $method === 'HEAD' ? 'GET' : $method;
+
         $route = $this->routes[$method][$this->normalize($uri)] ?? null;
 
         if ($route === null) {
